@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Pavithra Auto Consulting</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:#0a0a0a; --deep:#0e1117; --card:#13171f; --border:#1c2230;
+    --accent:#f0a500; --accent2:#c84b2f; --text:#e4e2dc; --muted:#5a6270;
+    --white:#f5f3ee; --green:#1a7a4a; --green-light:#22a060;
+    --danger:#c84b2f; --success:#22a060;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--black);color:var(--text);font-family:'Barlow',sans-serif;font-weight:300;min-height:100vh}
+  ::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--black)}::-webkit-scrollbar-thumb{background:var(--accent)}
+
+  /* LOGIN */
+  #loginScreen{position:fixed;inset:0;z-index:999;background:var(--black);display:flex;align-items:center;justify-content:center}
+  .login-box{background:var(--card);border:1px solid var(--border);padding:48px;width:360px;text-align:center}
+  .login-logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:3px;color:var(--white);margin-bottom:4px}
+  .login-logo span{color:var(--accent)}
+  .login-sub{font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:36px}
+  .login-label{font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);display:block;text-align:left;margin-bottom:6px}
+  .login-input{width:100%;background:var(--deep);border:1px solid var(--border);color:var(--text);padding:12px 16px;font-family:'Barlow',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.3s;margin-bottom:20px}
+  .login-input:focus{border-color:var(--accent)}
+  .login-btn{width:100%;font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;font-weight:600;background:var(--accent);color:var(--black);border:none;padding:14px;cursor:pointer;transition:all 0.3s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+  .login-btn:hover{background:var(--white)}
+  .login-btn:disabled{opacity:0.5;cursor:not-allowed}
+  .login-err{font-size:0.78rem;color:var(--danger);margin-top:12px;min-height:20px}
+  .back-link{display:inline-block;margin-top:20px;font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.3s}
+  .back-link:hover{color:var(--accent)}
+
+  /* ADMIN LAYOUT */
+  #adminPanel{display:none}
+  .admin-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(10,10,10,0.97);border-bottom:1px solid var(--border);backdrop-filter:blur(8px)}
+  .admin-nav-left{display:flex;align-items:center;gap:16px}
+  .admin-badge{font-family:'Barlow Condensed',sans-serif;font-size:0.55rem;letter-spacing:4px;text-transform:uppercase;background:var(--accent);color:var(--black);padding:4px 10px;font-weight:700}
+  .admin-title{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:2px;color:var(--white)}
+  .admin-title span{color:var(--accent)}
+  .admin-nav-actions{display:flex;gap:10px;align-items:center}
+  .nav-btn{font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;padding:9px 20px;cursor:pointer;transition:all 0.3s;border:none;text-decoration:none;display:inline-flex;align-items:center}
+  .nav-btn-outline{background:none;border:1px solid var(--border);color:var(--muted)}
+  .nav-btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+  .nav-btn-primary{background:var(--accent);color:var(--black)}
+  .nav-btn-primary:hover{background:var(--white)}
+  .nav-btn-green{background:var(--green-light);color:#fff}
+  .nav-btn-green:hover{background:#1a8850}
+  .nav-btn-danger{background:none;border:1px solid rgba(200,75,47,0.4);color:var(--danger)}
+  .nav-btn-danger:hover{background:var(--danger);color:#fff;border-color:var(--danger)}
+
+  .admin-main{padding:100px 40px 60px}
+
+  /* STATS */
+  .admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-bottom:40px}
+  .astat{background:var(--card);border:1px solid var(--border);padding:24px 20px}
+  .astat-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--accent);line-height:1}
+  .astat-label{font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+  /* TABLE */
+  .section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+  .section-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--white)}
+  .section-tag{font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .vehicles-table{width:100%;border-collapse:collapse;margin-bottom:48px}
+  .vehicles-table th{font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--deep)}
+  .vehicles-table td{padding:14px 16px;border-bottom:1px solid rgba(28,34,48,0.6);vertical-align:middle}
+  .vehicles-table tr:hover td{background:rgba(240,165,0,0.025)}
+  .vt-img{width:72px;height:48px;object-fit:cover;border:1px solid var(--border);display:block;border-radius:1px}
+  .vt-img-ph{width:72px;height:48px;background:var(--deep);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+  .vt-name{font-family:'Barlow Condensed',sans-serif;font-size:1rem;color:var(--white);font-weight:600;line-height:1.2}
+  .vt-brand{font-size:0.72rem;color:var(--muted);margin-top:2px}
+  .vt-price{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--accent)}
+  .vt-badge{font-family:'Barlow Condensed',sans-serif;font-size:0.55rem;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;font-weight:600}
+  .badge-car{background:var(--accent);color:#000}
+  .badge-auto{background:var(--green);color:#fff}
+  .badge-new{background:var(--accent2);color:#fff}
+  .tbl-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .tbl-btn{font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;padding:7px 14px;cursor:pointer;transition:all 0.3s;border:none}
+  .tbl-edit{background:none;border:1px solid var(--border);color:var(--text)}
+  .tbl-edit:hover{border-color:var(--accent);color:var(--accent)}
+  .tbl-img{background:none;border:1px solid rgba(34,160,96,0.4);color:var(--green-light)}
+  .tbl-img:hover{background:var(--green-light);color:#fff;border-color:var(--green-light)}
+  .tbl-del{background:none;border:1px solid rgba(200,75,47,0.3);color:var(--danger)}
+  .tbl-del:hover{background:var(--danger);color:#fff;border-color:var(--danger)}
+
+  /* FORM MODAL */
+  .form-modal-bg{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.9);align-items:flex-start;justify-content:center;padding:40px 20px;overflow-y:auto}
+  .form-modal-bg.open{display:flex}
+  .form-modal{background:var(--card);border:1px solid var(--border);width:100%;max-width:660px;position:relative;animation:slideUp 0.3s ease}
+  @keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .fm-header{padding:24px 28px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+  .fm-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--white)}
+  .fm-close{background:none;border:1px solid var(--border);color:var(--muted);width:32px;height:32px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+  .fm-close:hover{border-color:var(--danger);color:var(--danger)}
+  .fm-body{padding:28px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .form-row.full{grid-template-columns:1fr}
+  .form-group{display:flex;flex-direction:column;gap:6px}
+  .form-label{font-family:'Barlow Condensed',sans-serif;font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+  .form-input,.form-select,.form-textarea{background:var(--deep);border:1px solid var(--border);color:var(--text);padding:10px 14px;font-family:'Barlow',sans-serif;font-size:0.88rem;outline:none;transition:border-color 0.3s;width:100%}
+  .form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--accent)}
+  .form-textarea{resize:vertical;min-height:90px}
+  .form-select option{background:var(--deep)}
+
+  /* Image upload area */
+  .img-upload-wrap{position:relative}
+  .img-upload-area{border:2px dashed var(--border);padding:28px;text-align:center;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden}
+  .img-upload-area:hover{border-color:var(--accent);background:rgba(240,165,0,0.03)}
+  .img-upload-area.has-img{border-style:solid;border-color:rgba(240,165,0,0.5);padding:0}
+  .img-upload-area input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;z-index:2}
+  .img-preview{width:100%;height:210px;object-fit:contain;display:block}
+  .img-upload-placeholder{pointer-events:none}
+  .img-upload-icon{font-size:2.5rem;margin-bottom:10px}
+  .img-upload-text{font-size:0.9rem;color:var(--text);margin-bottom:6px}
+  .img-upload-hint{font-family:'Barlow Condensed',sans-serif;font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+  .img-remove-btn{position:absolute;top:10px;right:10px;z-index:5;background:rgba(0,0,0,0.75);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:0.65rem;padding:5px 12px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;transition:all 0.2s}
+  .img-remove-btn:hover{background:var(--danger);border-color:var(--danger)}
+  .img-uploading{position:absolute;inset:0;background:rgba(10,10,10,0.8);display:flex;align-items:center;justify-content:center;z-index:10;font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent)}
+  .progress-bar{width:120px;height:3px;background:var(--border);margin-top:8px;overflow:hidden}
+  .progress-fill{height:100%;background:var(--accent);width:0%;transition:width 0.3s;animation:prog 1.5s infinite}
+  @keyframes prog{0%{width:0%}50%{width:70%}100%{width:100%}}
+
+  .fm-footer{padding:20px 28px;border-top:1px solid var(--border);display:flex;gap:12px;justify-content:flex-end;align-items:center}
+  .fm-saving{font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);display:none}
+  .fm-cancel{font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;background:none;border:1px solid var(--border);color:var(--muted);padding:11px 24px;cursor:pointer;transition:all 0.3s}
+  .fm-cancel:hover{border-color:var(--text);color:var(--text)}
+  .fm-save{font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;background:var(--accent);color:var(--black);border:none;padding:11px 28px;cursor:pointer;transition:all 0.3s;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+  .fm-save:hover{background:var(--white)}
+  .fm-save:disabled{opacity:0.4;cursor:not-allowed}
+
+  /* IMAGE ONLY MODAL */
+  .img-modal-bg{display:none;position:fixed;inset:0;z-index:250;background:rgba(0,0,0,0.92);align-items:center;justify-content:center}
+  .img-modal-bg.open{display:flex}
+  .img-modal{background:var(--card);border:1px solid var(--border);width:90%;max-width:500px;overflow:hidden;animation:slideUp 0.3s ease}
+  .img-modal-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+  .img-modal-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--white)}
+  .img-modal-body{padding:24px}
+  .img-modal-current{width:100%;height:200px;object-fit:cover;display:block;margin-bottom:16px;border:1px solid var(--border)}
+  .img-modal-current-ph{width:100%;height:200px;background:var(--deep);display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:16px;border:1px solid var(--border)}
+  .img-modal-actions{display:flex;gap:10px}
+
+  /* CONFIRM */
+  .confirm-bg{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,0.92);align-items:center;justify-content:center}
+  .confirm-bg.open{display:flex}
+  .confirm-box{background:var(--card);border:1px solid var(--border);padding:36px;max-width:380px;width:90%;text-align:center}
+  .confirm-box h3{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--white);margin-bottom:10px}
+  .confirm-box p{font-size:0.85rem;color:var(--muted);line-height:1.6;margin-bottom:24px}
+  .confirm-btns{display:flex;gap:12px;justify-content:center}
+  .confirm-cancel{font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;background:none;border:1px solid var(--border);color:var(--muted);padding:10px 24px;cursor:pointer;transition:all 0.3s}
+  .confirm-cancel:hover{border-color:var(--text);color:var(--text)}
+  .confirm-ok{font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;background:var(--danger);color:#fff;border:none;padding:10px 24px;cursor:pointer;transition:all 0.3s}
+  .confirm-ok:hover{background:#e05535}
+
+  /* TOAST */
+  .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(80px);z-index:999;font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;padding:13px 26px;transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);pointer-events:none;white-space:nowrap}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .toast.success{background:var(--success);color:#fff}
+  .toast.error{background:var(--danger);color:#fff}
+
+  @media(max-width:800px){
+    .admin-nav{padding:14px 16px}
+    .admin-main{padding:90px 16px 40px}
+    .admin-stats{grid-template-columns:1fr 1fr}
+    .form-row{grid-template-columns:1fr}
+    .admin-nav-actions{gap:6px}
+    .vehicles-table{font-size:0.85rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">Pavithra <span>Auto</span></div>
+    <div class="login-sub">Admin Panel · Pavoorchatram</div>
+    <label class="login-label">Admin Password</label>
+    <input class="login-input" type="password" id="pwInput" placeholder="Enter password">
+    <button class="login-btn" id="loginBtn" onclick="doLogin()">Access Admin Panel</button>
+    <div class="login-err" id="loginErr"></div>
+    <a href="/" class="back-link">← Back to Website</a>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel">
+  <nav class="admin-nav">
+    <div class="admin-nav-left">
+      <div class="admin-badge">ADMIN</div>
+      <div class="admin-title">Pavithra <span>Auto</span> Consulting</div>
+    </div>
+    <div class="admin-nav-actions">
+      <a href="/" target="_blank" class="nav-btn nav-btn-outline">View Site ↗</a>
+      <button class="nav-btn nav-btn-primary" onclick="openAddForm('car')">+ Add Car</button>
+      <button class="nav-btn nav-btn-green" onclick="openAddForm('auto')">+ Add Auto</button>
+      <button class="nav-btn nav-btn-danger" onclick="doLogout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="admin-main">
+    <div class="admin-stats" id="adminStats">
+      <div class="astat"><div class="astat-num">—</div><div class="astat-label">Total Listings</div></div>
+      <div class="astat"><div class="astat-num">—</div><div class="astat-label">Cars</div></div>
+      <div class="astat"><div class="astat-num">—</div><div class="astat-label">Autos</div></div>
+      <div class="astat"><div class="astat-num">—</div><div class="astat-label">With Photos</div></div>
+    </div>
+
+    <div class="section-header">
+      <div><div class="section-tag">Pre-Owned Cars</div><div class="section-title">Cars Inventory</div></div>
+      <button class="nav-btn nav-btn-primary" onclick="openAddForm('car')">+ Add Car</button>
+    </div>
+    <table class="vehicles-table">
+      <thead><tr><th>Photo</th><th>Vehicle</th><th>Specs</th><th>Price</th><th>Badge</th><th>Actions</th></tr></thead>
+      <tbody id="carsTbody"></tbody>
+    </table>
+
+    <div class="section-header">
+      <div><div class="section-tag">Pre-Owned Autos</div><div class="section-title">Autos Inventory</div></div>
+      <button class="nav-btn nav-btn-green" onclick="openAddForm('auto')">+ Add Auto</button>
+    </div>
+    <table class="vehicles-table">
+      <thead><tr><th>Photo</th><th>Vehicle</th><th>Specs</th><th>Price</th><th>Badge</th><th>Actions</th></tr></thead>
+      <tbody id="autosTbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- VEHICLE DETAILS FORM -->
+<div class="form-modal-bg" id="formModalBg">
+  <div class="form-modal">
+    <div class="fm-header">
+      <div class="fm-title" id="formTitle">Add Vehicle</div>
+      <button class="fm-close" onclick="closeForm()">✕</button>
+    </div>
+    <div class="fm-body">
+      <input type="hidden" id="fId">
+      <input type="hidden" id="fType">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Brand / Make *</label>
+          <input class="form-input" id="fBrand" placeholder="e.g. Maruti Suzuki">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Model Name *</label>
+          <input class="form-input" id="fName" placeholder="e.g. Swift">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Year Range</label>
+          <input class="form-input" id="fYear" placeholder="e.g. 2010–2022">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Fuel Type</label>
+          <input class="form-input" id="fFuel" placeholder="Petrol / Diesel / CNG">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Body / Category</label>
+          <input class="form-input" id="fBody" placeholder="Hatchback / SUV / 3-Wheeler">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mileage / Capacity</label>
+          <input class="form-input" id="fMileage" placeholder="e.g. 18–22 kmpl">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Price Display *</label>
+          <input class="form-input" id="fPrice" placeholder="e.g. ₹2.5L – ₹7L">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Min Price ₹ (for filter)</label>
+          <input class="form-input" type="number" id="fPriceNum" placeholder="e.g. 250000">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Badge Label</label>
+          <select class="form-select" id="fBadge">
+            <option value="CAR">CAR</option>
+            <option value="NEW IN">NEW IN</option>
+            <option value="LOAD AUTO">LOAD AUTO</option>
+            <option value="SEATED AUTO">SEATED AUTO</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tagline</label>
+          <input class="form-input" id="fTagline" placeholder="e.g. Best Seller">
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-textarea" id="fDesc" placeholder="Engine size, condition, variants, highlights..."></textarea>
+        </div>
+      </div>
+      <p style="font-size:0.78rem;color:var(--muted);margin-top:4px">* After saving, use the <strong style="color:var(--green-light)">📷 Photo</strong> button in the table to upload the vehicle image.</p>
+    </div>
+    <div class="fm-footer">
+      <span class="fm-saving" id="fmSaving">Saving...</span>
+      <button class="fm-cancel" onclick="closeForm()">Cancel</button>
+      <button class="fm-save" id="fmSaveBtn" onclick="saveVehicle()">Save Vehicle</button>
+    </div>
+  </div>
+</div>
+
+<!-- IMAGE UPLOAD MODAL (separate, dedicated) -->
+<div class="img-modal-bg" id="imgModalBg">
+  <div class="img-modal">
+    <div class="img-modal-header">
+      <div class="img-modal-title" id="imgModalTitle">Update Photo</div>
+      <button class="fm-close" onclick="closeImgModal()">✕</button>
+    </div>
+    <div class="img-modal-body">
+      <div id="imgModalCurrentWrap"></div>
+      <div class="img-upload-area" id="imgUploadArea">
+        <input type="file" id="imgFileInput" accept="image/*" onchange="handleImageSelect(this)">
+        <div id="imgUploadPlaceholder" class="img-upload-placeholder">
+          <div class="img-upload-icon">📸</div>
+          <div class="img-upload-text">Click to select a new photo</div>
+          <div class="img-upload-hint">JPG · PNG · WEBP · Max 8MB</div>
+        </div>
+      </div>
+      <div id="imgUploading" class="img-uploading" style="display:none">
+        <div style="text-align:center">
+          <div>Uploading Photo...</div>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+        </div>
+      </div>
+      <div class="img-modal-actions" style="margin-top:16px">
+        <button class="nav-btn nav-btn-danger" id="imgRemoveBtn" onclick="removeVehicleImage()" style="display:none">🗑 Remove Current Photo</button>
+        <button class="fm-cancel" onclick="closeImgModal()" style="margin-left:auto">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM DELETE -->
+<div class="confirm-bg" id="confirmBg">
+  <div class="confirm-box">
+    <h3>Delete Vehicle?</h3>
+    <p>This will permanently remove this listing and its photo from the website.</p>
+    <div class="confirm-btns">
+      <button class="confirm-cancel" onclick="closeConfirm()">Cancel</button>
+      <button class="confirm-ok" onclick="confirmDelete()">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = ''; // Same origin. Change to 'http://localhost:5000' for local dev.
+
+let vehicles = [];
+let deleteTargetId = null;
+let imgTargetId = null;
+
+// ── AUTH ──────────────────────────────────────────────────────────────────────
+
+async function doLogin() {
+  const pw = document.getElementById('pwInput').value.trim();
+  if (!pw) return;
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true;
+  btn.textContent = 'Verifying...';
+
+  try {
+    const res = await fetch(`${API}/api/admin/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: pw }),
+      credentials: 'include'
+    });
+    const data = await res.json();
+    if (res.ok && data.success) {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'block';
+      loadVehicles();
+    } else {
+      document.getElementById('loginErr').textContent = data.error || 'Incorrect password.';
+      document.getElementById('pwInput').value = '';
+    }
+  } catch (err) {
+    document.getElementById('loginErr').textContent = 'Cannot reach server. Is Flask running?';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Access Admin Panel';
+  }
+}
+
+async function doLogout() {
+  await fetch(`${API}/api/admin/logout`, { method: 'POST', credentials: 'include' });
+  location.reload();
+}
+
+// Check if already logged in on page load
+async function checkAuth() {
+  try {
+    const res = await fetch(`${API}/api/admin/check`, { credentials: 'include' });
+    const data = await res.json();
+    if (data.loggedIn) {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'block';
+      loadVehicles();
+    }
+  } catch (e) { /* not logged in */ }
+}
+
+// ── VEHICLES ──────────────────────────────────────────────────────────────────
+
+async function loadVehicles() {
+  try {
+    const res = await fetch(`${API}/api/vehicles`, { credentials: 'include' });
+    vehicles = await res.json();
+    renderAdmin();
+  } catch (err) {
+    showToast('Failed to load vehicles', 'error');
+  }
+}
+
+function renderAdmin() {
+  const cars  = vehicles.filter(v => v.type === 'car');
+  const autos = vehicles.filter(v => v.type === 'auto');
+  const withPhotos = vehicles.filter(v => v.image).length;
+
+  document.getElementById('adminStats').innerHTML = `
+    <div class="astat"><div class="astat-num">${vehicles.length}</div><div class="astat-label">Total Listings</div></div>
+    <div class="astat"><div class="astat-num">${cars.length}</div><div class="astat-label">Cars</div></div>
+    <div class="astat"><div class="astat-num">${autos.length}</div><div class="astat-label">Autos</div></div>
+    <div class="astat"><div class="astat-num">${withPhotos}</div><div class="astat-label">With Photos</div></div>
+  `;
+  renderTable('carsTbody', cars);
+  renderTable('autosTbody', autos);
+}
+
+function renderTable(tbodyId, items) {
+  const tbody = document.getElementById(tbodyId);
+  if (!items.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase">No vehicles listed yet</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = items.map(v => `
+    <tr>
+      <td>${v.image
+        ? `<img class="vt-img" src="${API}${v.image}?t=${Date.now()}" alt="${v.name}">`
+        : `<div class="vt-img-ph">🚗</div>`}
+      </td>
+      <td><div class="vt-name">${v.name}</div><div class="vt-brand">${v.brand}</div></td>
+      <td style="font-size:0.78rem;color:var(--muted);line-height:1.8">${v.year}<br>${v.fuel} · ${v.body}</td>
+      <td><div class="vt-price">${v.price}</div><div style="font-size:0.65rem;color:var(--muted);margin-top:2px">${v.tagline || ''}</div></td>
+      <td><span class="vt-badge ${v.badgeClass}">${v.badge}</span></td>
+      <td>
+        <div class="tbl-actions">
+          <button class="tbl-btn tbl-edit" onclick="openEditForm(${v.id})">✏ Edit</button>
+          <button class="tbl-btn tbl-img"  onclick="openImgModal(${v.id})">📷 Photo</button>
+          <button class="tbl-btn tbl-del"  onclick="askDelete(${v.id})">🗑</button>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+// ── VEHICLE FORM ──────────────────────────────────────────────────────────────
+
+function openAddForm(type) {
+  clearForm();
+  document.getElementById('fType').value = type;
+  document.getElementById('formTitle').textContent = type === 'car' ? 'Add New Car' : 'Add New Auto';
+  if (type === 'auto') document.getElementById('fBadge').value = 'LOAD AUTO';
+  document.getElementById('formModalBg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function openEditForm(id) {
+  const v = vehicles.find(x => x.id === id);
+  if (!v) return;
+  clearForm();
+  document.getElementById('formTitle').textContent = `Edit — ${v.brand} ${v.name}`;
+  document.getElementById('fId').value      = v.id;
+  document.getElementById('fType').value    = v.type;
+  document.getElementById('fBrand').value   = v.brand;
+  document.getElementById('fName').value    = v.name;
+  document.getElementById('fYear').value    = v.year;
+  document.getElementById('fFuel').value    = v.fuel;
+  document.getElementById('fBody').value    = v.body;
+  document.getElementById('fMileage').value = v.mileage;
+  document.getElementById('fPrice').value   = v.price;
+  document.getElementById('fPriceNum').value= v.priceNum || '';
+  document.getElementById('fTagline').value = v.tagline;
+  document.getElementById('fDesc').value    = v.desc;
+  document.getElementById('fBadge').value   = v.badge;
+  document.getElementById('formModalBg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function clearForm() {
+  ['fId','fType','fBrand','fName','fYear','fFuel','fBody','fMileage','fPrice','fPriceNum','fTagline','fDesc'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('fBadge').value = 'CAR';
+}
+
+function closeForm() {
+  document.getElementById('formModalBg').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+async function saveVehicle() {
+  const brand = document.getElementById('fBrand').value.trim();
+  const name  = document.getElementById('fName').value.trim();
+  const price = document.getElementById('fPrice').value.trim();
+  const type  = document.getElementById('fType').value || 'car';
+
+  if (!brand || !name || !price) {
+    showToast('Brand, Name, and Price are required.', 'error');
+    return;
+  }
+
+  const idVal = document.getElementById('fId').value;
+  const payload = {
+    type, brand, name,
+    year:     document.getElementById('fYear').value.trim() || '—',
+    fuel:     document.getElementById('fFuel').value.trim() || '—',
+    body:     document.getElementById('fBody').value.trim() || '—',
+    mileage:  document.getElementById('fMileage').value.trim() || '—',
+    price,
+    priceNum: parseInt(document.getElementById('fPriceNum').value) || 0,
+    tagline:  document.getElementById('fTagline').value.trim(),
+    desc:     document.getElementById('fDesc').value.trim(),
+    badge:    document.getElementById('fBadge').value,
+  };
+
+  const saveBtn = document.getElementById('fmSaveBtn');
+  const savingTxt = document.getElementById('fmSaving');
+  saveBtn.disabled = true;
+  savingTxt.style.display = 'inline';
+
+  try {
+    const url    = idVal ? `${API}/api/vehicles/${idVal}` : `${API}/api/vehicles`;
+    const method = idVal ? 'PUT' : 'POST';
+    const res = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Save failed');
+
+    showToast(idVal ? 'Vehicle updated!' : 'Vehicle added!', 'success');
+    closeForm();
+    await loadVehicles();
+  } catch (err) {
+    showToast(err.message, 'error');
+  } finally {
+    saveBtn.disabled = false;
+    savingTxt.style.display = 'none';
+  }
+}
+
+// ── IMAGE MODAL ───────────────────────────────────────────────────────────────
+
+function openImgModal(id) {
+  imgTargetId = id;
+  const v = vehicles.find(x => x.id === id);
+  if (!v) return;
+
+  document.getElementById('imgModalTitle').textContent = `Photo — ${v.brand} ${v.name}`;
+
+  // Show current image or placeholder
+  const wrap = document.getElementById('imgModalCurrentWrap');
+  wrap.innerHTML = v.image
+    ? `<img class="img-modal-current" src="${API}${v.image}?t=${Date.now()}" alt="${v.name}"><p style="font-size:0.72rem;color:var(--muted);margin-bottom:12px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px">Current photo — upload below to replace it</p>`
+    : `<div class="img-modal-current-ph">🚗</div><p style="font-size:0.72rem;color:var(--muted);margin-bottom:12px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px">No photo yet — upload one below</p>`;
+
+  // Reset upload area
+  const area = document.getElementById('imgUploadArea');
+  area.classList.remove('has-img');
+  document.getElementById('imgUploadPlaceholder').innerHTML = `
+    <div class="img-upload-icon">📸</div>
+    <div class="img-upload-text">Click to select a new photo</div>
+    <div class="img-upload-hint">JPG · PNG · WEBP · Max 8MB</div>`;
+  document.getElementById('imgFileInput').value = '';
+  document.getElementById('imgUploading').style.display = 'none';
+  document.getElementById('imgRemoveBtn').style.display = v.image ? 'inline-flex' : 'none';
+
+  document.getElementById('imgModalBg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeImgModal() {
+  document.getElementById('imgModalBg').classList.remove('open');
+  document.body.style.overflow = '';
+  imgTargetId = null;
+}
+
+async function handleImageSelect(input) {
+  const file = input.files[0];
+  if (!file || !imgTargetId) return;
+
+  if (file.size > 8 * 1024 * 1024) {
+    showToast('Image too large. Max 8MB.', 'error');
+    return;
+  }
+
+  // Show uploading state
+  const uploadingDiv = document.getElementById('imgUploading');
+  const area = document.getElementById('imgUploadArea');
+  uploadingDiv.style.display = 'flex';
+  area.style.pointerEvents = 'none';
+
+  const formData = new FormData();
+  formData.append('image', file);
+
+  try {
+    const res = await fetch(`${API}/api/vehicles/${imgTargetId}/image`, {
+      method: 'POST',
+      credentials: 'include',
+      body: formData
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Upload failed');
+
+    showToast('Photo uploaded successfully!', 'success');
+    await loadVehicles();
+
+    // Update modal to show new image
+    const v = vehicles.find(x => x.id === imgTargetId);
+    if (v) {
+      document.getElementById('imgModalCurrentWrap').innerHTML =
+        `<img class="img-modal-current" src="${API}${v.image}?t=${Date.now()}" alt="${v.name}">
+         <p style="font-size:0.72rem;color:var(--green-light);margin-bottom:12px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px">✓ Photo updated</p>`;
+      document.getElementById('imgRemoveBtn').style.display = 'inline-flex';
+    }
+
+    // Reset upload area
+    area.classList.remove('has-img');
+    document.getElementById('imgUploadPlaceholder').innerHTML = `
+      <div class="img-upload-icon">📸</div>
+      <div class="img-upload-text">Upload another photo to replace</div>
+      <div class="img-upload-hint">JPG · PNG · WEBP · Max 8MB</div>`;
+    input.value = '';
+  } catch (err) {
+    showToast(err.message, 'error');
+  } finally {
+    uploadingDiv.style.display = 'none';
+    area.style.pointerEvents = 'auto';
+  }
+}
+
+async function removeVehicleImage() {
+  if (!imgTargetId) return;
+  try {
+    const res = await fetch(`${API}/api/vehicles/${imgTargetId}/image`, {
+      method: 'DELETE', credentials: 'include'
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Failed');
+    showToast('Photo removed.', 'success');
+    await loadVehicles();
+    closeImgModal();
+  } catch (err) {
+    showToast(err.message, 'error');
+  }
+}
+
+// ── DELETE ────────────────────────────────────────────────────────────────────
+
+function askDelete(id) {
+  deleteTargetId = id;
+  document.getElementById('confirmBg').classList.add('open');
+}
+function closeConfirm() {
+  deleteTargetId = null;
+  document.getElementById('confirmBg').classList.remove('open');
+}
+async function confirmDelete() {
+  if (!deleteTargetId) return;
+  try {
+    const res = await fetch(`${API}/api/vehicles/${deleteTargetId}`, {
+      method: 'DELETE', credentials: 'include'
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Delete failed');
+    showToast('Vehicle deleted.', 'success');
+    closeConfirm();
+    await loadVehicles();
+  } catch (err) {
+    showToast(err.message, 'error');
+    closeConfirm();
+  }
+}
+
+// ── TOAST ─────────────────────────────────────────────────────────────────────
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${type}`;
+  setTimeout(() => t.classList.add('show'), 10);
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+document.getElementById('pwInput').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+checkAuth();
+</script>
+</body>
+</html>

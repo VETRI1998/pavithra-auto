@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pavithra Auto Consulting — Pavoorchatram, Tenkasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a; --deep: #0e1117; --card: #13171f; --border: #1c2230;
+    --accent: #f0a500; --accent2: #c84b2f; --text: #e4e2dc; --muted: #5a6270;
+    --white: #f5f3ee; --green: #1a7a4a; --green-light: #22a060;
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--text); font-family: 'Barlow', sans-serif; font-weight: 300; overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; background: rgba(10,10,10,0.96); border-bottom: 1px solid var(--border); backdrop-filter: blur(8px); transition: background 0.3s; }
+  .logo-wrap { display: flex; align-items: center; gap: 14px; cursor: pointer; }
+  .logo-icon { width: 44px; height: 44px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)); }
+  .logo-text { line-height: 1.1; }
+  .logo-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 2px; color: var(--white); }
+  .logo-name span { color: var(--accent); }
+  .logo-sub { font-family: 'Barlow Condensed', sans-serif; font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--accent); }
+ .nav-phone{font-family:'Barlow Condensed',sans-serif;font-size:0.8rem;letter-spacing:1px;color:var(--accent);font-weight:600;text-decoration:none;}
+
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 100px 48px 60px; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 70% at 80% 50%, rgba(240,165,0,0.07) 0%, transparent 60%), radial-gradient(ellipse 40% 50% at 10% 80%, rgba(26,122,74,0.06) 0%, transparent 50%), linear-gradient(150deg, #0a0a0a 0%, #0e1117 60%, #0a0c10 100%); }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(240,165,0,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(240,165,0,0.025) 1px, transparent 1px); background-size: 60px 60px; }
+  .hero-inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; width: 100%; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(240,165,0,0.1); border: 1px solid rgba(240,165,0,0.3); padding: 6px 14px; font-family: 'Barlow Condensed', sans-serif; font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; }
+  h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 6vw, 6rem); line-height: 0.92; color: var(--white); }
+  h1 .accent { color: var(--accent); display: block; }
+  .hero-desc { margin-top: 24px; font-size: 0.95rem; line-height: 1.7; color: var(--muted); max-width: 400px; }
+  .hero-addr { margin-top: 20px; font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--green-light); display: flex; align-items: center; gap: 8px; }
+  .hero-actions { margin-top: 36px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-p { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; background: var(--accent); color: var(--black); border: none; padding: 14px 32px; cursor: pointer; transition: all 0.3s; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+  .btn-p:hover { background: var(--white); transform: translateY(-2px); }
+  .btn-g { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; background: none; color: var(--text); border: 1px solid var(--border); padding: 14px 32px; cursor: pointer; transition: all 0.3s; }
+  .btn-g:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-visual { background: var(--card); border: 1px solid var(--border); border-radius: 2px; overflow: hidden; position: relative; min-height: 280px; display: flex; align-items: center; justify-content: center; }
+  .hero-visual-tag { position: absolute; top: 16px; left: 16px; z-index: 3; font-family: 'Barlow Condensed', sans-serif; font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; background: var(--accent); color: var(--black); padding: 5px 10px; font-weight: 600; }
+
+  .stats-bar { background: var(--deep); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); }
+  .stat { padding: 28px 20px; text-align: center; border-right: 1px solid var(--border); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.4rem; color: var(--accent); line-height: 1; }
+  .stat-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+  section { padding: 80px 48px; }
+  .sec-head { margin-bottom: 48px; }
+  .sec-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+  .sec-tag::before { content:''; width: 30px; height: 1px; background: var(--accent); }
+  h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.4rem, 4vw, 4rem); color: var(--white); line-height: 1; }
+
+  .cars-section { background: var(--black); }
+  .filter-bar { display: flex; gap: 8px; margin-bottom: 36px; flex-wrap: wrap; }
+  .filter-btn { font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; padding: 8px 18px; border: 1px solid var(--border); background: none; color: var(--muted); cursor: pointer; transition: all 0.3s; }
+  .filter-btn.active, .filter-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(240,165,0,0.07); }
+  .cars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+
+  .car-card { background: var(--card); border: 1px solid var(--border); overflow: hidden; position: relative; transition: transform 0.35s ease, border-color 0.3s; cursor: pointer; }
+  .car-card:hover { transform: translateY(-4px); border-color: rgba(240,165,0,0.35); z-index: 2; }
+  .car-art { width: 100%; height: 200px; background: linear-gradient(160deg, #0e1420 0%, #131b28 60%, #0d1118 100%); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .car-art img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.4s ease; }
+  .car-card:hover .car-art img { transform: scale(1.04); }
+  .car-art-ph { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--muted); }
+  .car-art-ph svg { opacity: 0.25; }
+  .car-art-ph span { font-family: 'Barlow Condensed', sans-serif; font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.35; }
+  .car-badge { position: absolute; top: 12px; left: 12px; z-index: 5; font-family: 'Barlow Condensed', sans-serif; font-size: 0.55rem; letter-spacing: 3px; text-transform: uppercase; padding: 5px 10px; font-weight: 600; }
+  .badge-car { background: var(--accent); color: #000; }
+  .badge-auto { background: var(--green); color: #fff; }
+  .badge-new { background: var(--accent2); color: #fff; }
+  .car-info { padding: 20px; border-top: 1px solid var(--border); }
+  .car-brand { font-family: 'Barlow Condensed', sans-serif; font-size: 0.6rem; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .car-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--white); line-height: 1; margin-bottom: 10px; }
+  .car-specs { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .sp { font-size: 0.72rem; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+  .sp::before { content:''; width:3px; height:3px; background:var(--accent); border-radius:50%; }
+  .car-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border); }
+  .car-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--accent); }
+  .car-price small { font-family: 'Barlow', sans-serif; font-size: 0.65rem; color: var(--muted); display: block; font-weight: 300; margin-top: -4px; }
+  .car-cta { font-family: 'Barlow Condensed', sans-serif; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; background: none; border: 1px solid var(--border); color: var(--text); padding: 9px 16px; cursor: pointer; transition: all 0.3s; }
+  .car-cta:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-img{width:100%;height:100%;object-fit:cover;object-position:center 90%;}
+  /* Loading skeleton */
+  .skeleton { background: linear-gradient(90deg, var(--card) 25%, var(--deep) 50%, var(--card) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; border: 1px solid var(--border); }
+  @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+  .skel-card { height: 320px; }
+
+  .empty-state { grid-column: 1/-1; text-align: center; padding: 80px 20px; color: var(--muted); }
+  .empty-state h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--border); margin-bottom: 10px; }
+
+  .auto-section { background: var(--deep); border-top: 1px solid var(--border); }
+  .why-section { background: var(--black); border-top: 1px solid var(--border); }
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+  .why-card { background: var(--card); padding: 36px 28px; border: 1px solid var(--border); transition: border-color 0.3s; }
+  .why-card:hover { border-color: rgba(240,165,0,0.3); }
+  .why-icon { font-size: 2rem; margin-bottom: 16px; width: 52px; height: 52px; background: rgba(240,165,0,0.08); border: 1px solid rgba(240,165,0,0.2); display: flex; align-items: center; justify-content: center; }
+  .why-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; letter-spacing: 1px; text-transform: uppercase; color: var(--white); font-weight: 600; margin-bottom: 10px; }
+  .why-desc { font-size: 0.82rem; line-height: 1.65; color: var(--muted); }
+
+  .contact-section { background: var(--accent); padding: 60px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .contact-section h2 { color: var(--black); }
+  .contact-section p { color: rgba(0,0,0,0.6); font-size: 0.9rem; line-height: 1.7; margin-top: 16px; }
+  .contact-items { margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .contact-item { display: flex; align-items: flex-start; gap: 14px; font-size: 0.88rem; color: rgba(0,0,0,0.75); }
+  .contact-item strong { color: var(--black); display: block; font-weight: 600; margin-bottom: 2px; }
+  .ci-icon { width: 36px; height: 36px; background: rgba(0,0,0,0.12); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .map-placeholder { background: rgba(0,0,0,0.15); height: 280px; display: flex; align-items: center; justify-content: center; font-size: 3rem; flex-direction: column; gap: 12px; }
+  .map-placeholder p { font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(0,0,0,0.5); margin: 0; }
+
+  footer { background: var(--deep); border-top: 1px solid var(--border); padding: 40px 48px 24px; }
+  .foot-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+  .foot-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; font-size: 0.75rem; color: var(--muted); }
+  .foot-bottom span { color: var(--accent); }
+
+  /* Modal */
+  .modal-bg { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.88); align-items: center; justify-content: center; }
+  .modal-bg.open { display: flex; }
+  .modal { background: var(--card); border: 1px solid var(--border); max-width: 560px; width: 90%; position: relative; overflow: hidden; max-height: 90vh; overflow-y: auto; }
+  .modal-img{width:100%;max-height:220px;object-fit:contain;display:block;background:#000}
+  .modal-img-ph { width: 100%; height: 180px; background: linear-gradient(160deg, #0e1420, #131b28); display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+  .modal-body { padding: 28px 32px 32px; }
+  .modal-close { position: absolute; top: 14px; right: 14px; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.1); color: var(--white); font-size: 0.9rem; cursor: pointer; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; z-index: 10; transition: all 0.2s; }
+  .modal-close:hover { background: var(--accent2); }
+  .modal h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--white); margin-bottom: 6px; }
+  .modal p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+  .modal-price { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--accent); margin-bottom: 20px; }
+  .modal-specs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+  .modal-spec{background:#000;border:1px solid #000;padding:6px 14px;font-size:0.72rem;color:#fff;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;}
+  @media (max-width: 900px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 90px 20px 50px; }
+    .hero-inner { grid-template-columns: 1fr; }
+    section { padding: 60px 20px; }
+    .cars-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .contact-section { grid-template-columns: 1fr; padding: 50px 20px; }
+    .stats-bar { grid-template-columns: repeat(3, 1fr); }
+    .foot-top { flex-direction: column; gap: 20px; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .cars-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+  }
+  .phone-link {
+    text-decoration: none;
+    color: inherit;
+    font-weight: bold;
+}
+.logo-icon{width:60px;height:60px;display:flex;align-items:center;justify-content:center;background:none;clip-path:none}
+.logo-icon img{width:100%;height:100%;object-fit:contain}
+  
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <div class="logo-wrap" id="logoWrap">
+ <div class="logo-icon">
+  <img src="{{ url_for('static', filename='images/logo1.png') }}">
+</div>
+    <div class="logo-text">
+      <div class="logo-name">Pavithra <span>Auto</span></div>
+      <div class="logo-sub">Consulting · Pavoorchatram</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#cars">Cars</a></li>
+    <li><a href="#autos">Autos</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="/admin" class="admin-btn">Admin</a></li>
+  </ul>
+  <a href="tel:+917305683068" class="nav-phone">📞 Call Us Now</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-inner">
+    
+    <!-- LEFT CONTENT -->
+    <div>
+      <div class="hero-badge">Trusted Since 2005 — Tenkasi District</div>
+
+      <h1>Pavithra<span class="accent">Auto Consulting</span></h1>
+
+      <p class="hero-desc">
+        Your trusted destination for quality second-hand cars and autos in Pavoorchatram.
+        Budget-friendly prices, genuine vehicles, honest service.
+      </p>
+
+      <div class="hero-addr">
+  📍 <a href="https://maps.app.goo.gl/3LYFRcKftBULWsim8" target="_blank" style="color:inherit;text-decoration:none;">
+      Pavoorchatram, Tenkasi – Tamil Nadu
+      </a>
+     </div>
+
+      <div class="hero-actions">
+        <button class="btn-p" onclick="document.getElementById('cars').scrollIntoView({behavior:'smooth'})">
+          Browse Vehicles
+        </button>
+        <button class="btn-g" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+          Contact Us
+        </button>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE IMAGE -->
+    <div class="hero-visual">
+      <div class="hero-visual-tag">SHOWROOM OPEN</div>
+
+      <!-- YOUR IMAGE HERE -->
+      <img src="{{ url_for('static', filename='images/logo1.png') }}" alt="Car" class="hero-img">
+    </div>
+
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Vehicles Sold</div></div>
+  <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Years Serving</div></div>
+  <div class="stat"><div class="stat-num">2000</div><div class="stat-label">Models From</div></div>
+  <div class="stat"><div class="stat-num">2026</div><div class="stat-label">Latest Models</div></div>
+  <div class="stat"><div class="stat-num">4.8★</div><div class="stat-label">Customer Trust</div></div>
+</div>
+
+<section id="cars" class="cars-section">
+  <div class="sec-head">
+    <div class="sec-tag">Pre-Owned Cars</div>
+    <h2>Second Hand Cars</h2>
+    <p style="color:var(--muted);font-size:0.85rem;margin-top:8px;">Models from 2000 to 2026 · Budget-friendly prices · All verified</p>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">All Cars</button>
+    <button class="filter-btn" data-filter="Maruti Suzuki">Maruti Suzuki</button>
+    <button class="filter-btn" data-filter="Mahindra">Mahindra</button>
+    <button class="filter-btn" data-filter="Hyundai">Hyundai</button>
+    <button class="filter-btn" data-filter="under3">Under ₹3L</button>
+    <button class="filter-btn" data-filter="under5">Under ₹5L</button>
+    <button class="filter-btn" data-filter="under8">Under ₹8L</button>
+  </div>
+  <div class="cars-grid" id="carsGrid">
+    <div class="skeleton skel-card"></div>
+    <div class="skeleton skel-card"></div>
+    <div class="skeleton skel-card"></div>
+  </div>
+</section>
+
+<section id="autos" class="auto-section">
+  <div class="sec-head">
+    <div class="sec-tag">Pre-Owned Autos</div>
+    <h2>Load Autos & Seated Autos</h2>
+    <p style="color:var(--muted);font-size:0.85rem;margin-top:8px;">Models from 2000 to 2020 · Diesel & Petrol · Work-ready vehicles</p>
+  </div>
+  <div class="cars-grid" id="autosGrid">
+    <div class="skeleton skel-card"></div>
+    <div class="skeleton skel-card"></div>
+    <div class="skeleton skel-card"></div>
+  </div>
+</section>
+
+<section id="why" class="why-section">
+  <div class="sec-head"><div class="sec-tag">Why Choose Us</div><h2>Honest. Local. Trusted.</h2></div>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-icon">✅</div><div class="why-title">Verified Vehicles</div><div class="why-desc">Every car and auto is physically inspected for mechanical condition, documents, and road-worthiness before listing.</div></div>
+    <div class="why-card"><div class="why-icon">💰</div><div class="why-title">Budget Friendly</div><div class="why-desc">We specialise in affordable second-hand vehicles. Cars from ₹80,000 and autos from ₹40,000. Best prices in Tenkasi district.</div></div>
+    <div class="why-card"><div class="why-icon">📄</div><div class="why-title">Clear Documents</div><div class="why-desc">RC, insurance, PUC — all papers verified and transferred cleanly. No hidden complications or pending dues.</div></div>
+    <div class="why-card"><div class="why-icon">🤝</div><div class="why-title">Local Support</div><div class="why-desc">We are from Pavoorchatram. We know the local roads, the local needs. Come visit us — tea is on us!</div></div>
+  </div>
+</section>
+
+<div id="contact" class="contact-section">
+  <div>
+    <div class="sec-tag" style="color:#000;opacity:0.5"><span style="background:#0005;width:30px;height:1px;display:inline-block"></span>Get In Touch</div>
+    <h2>Visit Our Showroom</h2>
+    <p>Come see the vehicles in person. We're open 6 days a week and happy to help you find the right vehicle at the right price.</p>
+    <div class="contact-items">
+  
+  <div class="contact-item">
+    <div class="ci-icon">📍</div>
+    <div>
+      <strong>Address</strong>
+      Pavithra Auto Consulting<br>
+      Pavoorchatram, Tenkasi – 627806<br>
+      Tamil Nadu, India
+    </div>
+  </div>
+
+  <div class="contact-item">
+    <div class="ci-icon">⏰</div>
+    <div>
+      <strong>Working Hours</strong>
+      Monday to Saturday: 9:00 AM – 7:00 PM<br>
+      Sunday: 10:00 AM – 2:00 PM
+    </div>
+  </div>
+
+  <div class="contact-item">
+    <div class="ci-icon">💬</div>
+    <div>
+      <strong>Languages</strong>
+      Tamil · English
+    </div>
+  </div>
+
+  <!-- ✅ Phone Number Added -->
+  <div class="contact-item">
+    <div class="ci-icon">📞</div>
+    <div>
+      <strong>Phone</strong>
+      <a href="tel:+917305683068" class="phone-link">7305683068</a>
+    </div>
+  </div>
+
+</div>
+  </div>
+  <div class="map-placeholder">📍<p>Pavoorchatram, Tenkasi – 627806</p><p style="font-size:0.6rem;opacity:0.4;margin-top:4px;">எங்கள் Pavithra Auto Consulting-க்கு உங்களை அன்புடன் வரவேற்கிறோம்</p></div>
+</div>
+
+<footer>
+  <div class="foot-top">
+    <div class="logo-wrap">
+      <div class="logo-icon">🚗</div>
+      <div class="logo-text"><div class="logo-name">Pavithra <span>Auto</span> Consulting</div><div class="logo-sub">Pavoorchatram · Tenkasi – 627806</div></div>
+    </div>
+    <div style="font-size:0.8rem;color:var(--muted);text-align:right">Second-hand Cars &amp; Autos<br>Models 2000–2026</div>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2026 <span>Pavithra Auto Consulting</span>. All rights reserved.</p>
+    <p>Pavoorchatram, Tenkasi, Tamil Nadu</p>
+  </div>
+</footer>
+
+<!-- Modal -->
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="mImgWrap"></div>
+    <div class="modal-body">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:8px" id="mBrand"></div>
+      <h3 id="mName"></h3>
+      <div class="modal-price" id="mPrice"></div>
+      <div class="modal-specs" id="mSpecs"></div>
+      <p id="mDesc"></p>
+      <div style="display:flex;gap:12px;margin-top:20px">
+        <button class="btn-p" style="flex:1" onclick="closeModal()">📞 Call to Enquire</button>
+        <button class="btn-g" style="flex:1" onclick="closeModal()">WhatsApp Us</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = '';   // empty = same origin. Change to 'http://localhost:5000' for local dev
+
+let allVehicles = [];
+
+// ── FETCH VEHICLES FROM BACKEND ───────────────────────────────────────────────
+async function loadVehicles() {
+  try {
+    const res = await fetch(`${API}/api/vehicles`);
+    if (!res.ok) throw new Error('Failed to load');
+    allVehicles = await res.json();
+    renderAll();
+  } catch (err) {
+    console.error('Could not load vehicles:', err);
+    document.getElementById('carsGrid').innerHTML = '<div class="empty-state"><h3>Could Not Load</h3><p>Please refresh the page.</p></div>';
+    document.getElementById('autosGrid').innerHTML = '<div class="empty-state"><h3>Could Not Load</h3><p>Please refresh the page.</p></div>';
+  }
+}
+
+function renderCard(v) {
+  const img = v.image
+    ? `<img src="${API}${v.image}" alt="${v.name}" loading="lazy">`
+    : `<div class="car-art-ph"><svg width="60" height="40" viewBox="0 0 60 40"><path d="M5,30 L5,20 Q5,15 10,15 L15,10 Q18,6 22,6 L38,6 Q42,6 45,10 L50,15 Q55,15 55,20 L55,30 Z" fill="none" stroke="#5a6270" stroke-width="1.5"/><circle cx="16" cy="30" r="5" fill="none" stroke="#5a6270" stroke-width="1.5"/><circle cx="44" cy="30" r="5" fill="none" stroke="#5a6270" stroke-width="1.5"/></svg><span>No Photo</span></div>`;
+  return `
+    <div class="car-card" data-brand="${v.brand}" data-price="${v.priceNum}" onclick="openModal(${v.id})">
+      <div class="car-art">${img}</div>
+      <div class="car-badge ${v.badgeClass}">${v.badge}</div>
+      <div class="car-info">
+        <div class="car-brand">${v.brand}</div>
+        <div class="car-name">${v.name}</div>
+        <div class="car-specs">
+          <span class="sp">${v.year}</span>
+          <span class="sp">${v.fuel}</span>
+          <span class="sp">${v.body}</span>
+          <span class="sp">${v.mileage}</span>
+        </div>
+        <div class="car-foot">
+          <div class="car-price">${v.price}<small>${v.tagline || ''}</small></div>
+          <button class="car-cta" onclick="event.stopPropagation();openModal(${v.id})">Enquire</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderAll() {
+  const cars  = allVehicles.filter(v => v.type === 'car');
+  const autos = allVehicles.filter(v => v.type === 'auto');
+  document.getElementById('carsGrid').innerHTML  = cars.length  ? cars.map(renderCard).join('')  : '<div class="empty-state"><h3>No Cars Listed</h3><p>Check back soon.</p></div>';
+  document.getElementById('autosGrid').innerHTML = autos.length ? autos.map(renderCard).join('') : '<div class="empty-state"><h3>No Autos Listed</h3><p>Check back soon.</p></div>';
+}
+
+// Filters
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const f = this.dataset.filter;
+    document.querySelectorAll('#carsGrid .car-card').forEach(card => {
+      const brand = card.dataset.brand;
+      const price = parseInt(card.dataset.price);
+      let show = f === 'all' ? true
+               : f === 'under3' ? price < 300000
+               : f === 'under5' ? price < 500000
+               : f === 'under8' ? price < 800000
+               : brand.includes(f);
+      card.style.display = show ? '' : 'none';
+    });
+  });
+});
+
+// Modal
+function openModal(id) {
+  const v = allVehicles.find(x => x.id === id);
+  if (!v) return;
+  document.getElementById('mBrand').textContent = v.brand;
+  document.getElementById('mName').textContent  = v.name;
+  document.getElementById('mPrice').textContent = v.price;
+  document.getElementById('mDesc').textContent  = v.desc;
+  document.getElementById('mImgWrap').innerHTML = v.image
+    ? `<img class="modal-img" src="${API}${v.image}" alt="${v.name}">`
+    : `<div class="modal-img-ph">🚗</div>`;
+  document.getElementById('mSpecs').innerHTML = [v.year, v.fuel, v.body, v.mileage].filter(Boolean)
+    .map(s => `<div class="modal-spec">${s}</div>`).join('');
+  document.getElementById('modalBg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modalBg').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Triple-click logo → go to admin
+let clicks = 0, ct;
+document.getElementById('logoWrap').addEventListener('click', () => {
+  clicks++;
+  clearTimeout(ct);
+  ct = setTimeout(() => clicks = 0, 600);
+  if (clicks >= 3) { window.location.href = '/admin'; clicks = 0; }
+});
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').style.background =
+    window.scrollY > 50 ? 'rgba(10,10,10,0.98)' : 'rgba(10,10,10,0.96)';
+});
+
+loadVehicles();
+</script>
+</body>
+</html>

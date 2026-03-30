@@ -340,13 +340,18 @@ def too_large(e):
 def server_error(e):
     return jsonify({'error': 'Server error. Please try again.'}), 500
 
+@app.route('/keep-alive')
+def keep_alive():
+    return "Keep Alive", 200
+
 
 # ── RUN (development only) ────────────────────────────────────────────────────
+
 
 if __name__ == '__main__':
     print("=" * 55)
     print("  Pavithra Auto Consulting — Flask Backend")
-    print("  http://localhost:5000")
-    print("  Admin: http://localhost:5000/admin")
     print("=" * 55)
-    app.run(debug=True, host='0.0.0.0', port=5000)
+
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host='0.0.0.0', port=port)

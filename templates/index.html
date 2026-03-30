@@ -159,7 +159,12 @@
 }
 .logo-icon{width:60px;height:60px;display:flex;align-items:center;justify-content:center;background:none;clip-path:none}
 .logo-icon img{width:100%;height:100%;object-fit:contain}
-  
+.map-placeholder {
+    text-align: center;
+}
+.map-placeholder p {
+    margin: 0;
+}
 </style>
 </head>
 <body>
@@ -326,7 +331,7 @@
 
 </div>
   </div>
-  <div class="map-placeholder">📍<a href="https://maps.app.goo.gl/3LYFRcKftBULWsim8" target="_blank" style="color:inherit;text-decoration:none;"><p>Pavoorchatram, Tenkasi – 627806</p><p style="font-size:0.6rem;opacity:0.4;margin-top:4px;">எங்கள் Pavithra Auto Consulting-க்கு உங்களை அன்புடன் வரவேற்கிறோம்</p></a></div>
+  <div class="map-placeholder" style="text-align:center;">📍<a href="https://maps.app.goo.gl/3LYFRcKftBULWsim8" target="_blank" style="color:inherit;text-decoration:none;"><p>Pavoorchatram, Tenkasi – 627806</p><p style="font-size:0.6rem;opacity:0.4;margin-top:4px;">எங்கள் Pavithra Auto Consulting-க்கு உங்களை அன்புடன் வரவேற்கிறோம்</p></a></div>
 </div>
 
 <footer>
@@ -355,8 +360,8 @@
       <div class="modal-specs" id="mSpecs"></div>
       <p id="mDesc"></p>
       <div style="display:flex;gap:12px;margin-top:20px">
-        <button class="btn-p" style="flex:1" onclick="closeModal()">📞 Call to Enquire</button>
-        <button class="btn-g" style="flex:1" onclick="closeModal()">WhatsApp Us</button>
+        <button class="btn-p" style="flex:1" onclick="closeModal(); window.location.href='tel:+917305683068'">📞 Call to Enquire</button>
+        <button class="btn-g" style="flex:1" onclick="closeModal(); window.location.href='https://wa.me/917305683068?text=Hi%20I%20am%20interested%20in%20your%20cars'">WhatsApp Us</button>
       </div>
     </div>
   </div>
